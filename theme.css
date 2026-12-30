@@ -37,7 +37,36 @@
    2. Core Obsidian Color Variables (Light Mode Only)
    ------------------------------------------------------------------------- */
 
-:root,
+/* Keep shared typography on the same element as Obsidian’s body defaults. */
+.theme-light,
+.theme-dark {
+    /* Base Typography Families */
+    --font-text: "Anthropic Serif Web Text", Georgia, "Times New Roman", "Noto Serif SC", serif;
+    --font-interface: "Anthropic Sans Web Text", "Noto Sans SC", system-ui, -apple-system, sans-serif;
+    --font-monospace: "Anthropic Mono Variable", "SF Mono", Monaco, Consolas, "Liberation Mono", ui-monospace, monospace;
+    --font-monospace-override: var(--font-monospace);
+    --font-code: var(--font-monospace);
+
+    /* Propagate Fonts Theme-Wide */
+    --font-text-theme: var(--font-text);
+    --font-interface-theme: var(--font-interface);
+    --font-monospace-theme: var(--font-monospace);
+    --font-default: var(--font-text);
+
+    /* Spacing & Layout Alignment Variables */
+    --file-line-width: 752px;
+    --p-spacing: 0.55rem;
+    --heading-spacing: 1rem;
+    --list-spacing: 0.15rem;
+    --line-height-normal: 1.5;
+
+    /* Native List Alignment Variables */
+    --list-indent: 2rem;
+    --list-indent-editing: 2rem;
+    --list-bullet-size: 5px;
+    --list-bullet-color: var(--text-muted);
+}
+
 .theme-light {
     /* Main Backgrounds (Claude.ai & code.claude.com FDFDF7 / FAF9F5) */
     --background-primary: #fdfdf7;
@@ -70,8 +99,8 @@
     --text-normal: #141413;
     --text-muted: #3d3d3a;
     --text-faint: #73726c;
-    --text-accent: #D97757;
-    --text-accent-hover: #a94f2d;
+    --text-accent: #a94f2d;
+    --text-accent-hover: #833a20;
     --text-error: #b45f51;
     --text-success: #688a5d;
     --text-warning: #ad7837;
@@ -84,32 +113,6 @@
     --scrollbar-bg: transparent;
     --scrollbar-thumb-bg: #1f1e1d26;
     --scrollbar-active-thumb-bg: #5a5959;
-
-    /* Base Typography Families */
-    --font-text: "Anthropic Serif Web Text", Georgia, "Times New Roman", "Noto Serif SC", serif;
-    --font-interface: "Anthropic Sans Web Text", "Noto Sans SC", system-ui, -apple-system, sans-serif;
-    --font-monospace: "Anthropic Mono Variable", "SF Mono", Monaco, Consolas, "Liberation Mono", ui-monospace, monospace;
-    --font-monospace-override: var(--font-monospace);
-    --font-code: var(--font-monospace);
-
-    /* Propagate Fonts Theme-Wide */
-    --font-text-theme: var(--font-text);
-    --font-interface-theme: var(--font-interface);
-    --font-monospace-theme: var(--font-monospace);
-    --font-default: var(--font-text);
-
-    /* Spacing & Layout Alignment Variables */
-    --file-line-width: 752px;
-    --p-spacing: 0.55rem;
-    --heading-spacing: 1rem;
-    --list-spacing: 0.15rem;
-    --line-height-normal: 1.5;
-
-    /* Native List Alignment Variables */
-    --list-indent: 2rem;
-    --list-indent-editing: 2rem;
-    --list-bullet-size: 5px;
-    --list-bullet-color: var(--text-muted);
 
     /* Headings Defaults */
     --h1-color: #141413;
@@ -182,8 +185,8 @@
     /* Tag pill styling */
     --tag-background: rgba(217, 119, 87, 0.08);
     --tag-background-hover: rgba(217, 119, 87, 0.15);
-    --tag-color: #D97757;
-    --tag-color-hover: #A94F2D;
+    --tag-color: #963f21;
+    --tag-color-hover: #833a20;
     --tag-border-color: rgba(217, 119, 87, 0.2);
     --tag-border-width: 0.5px;
     --tag-radius: 6px;
@@ -466,8 +469,15 @@ body.theme-dark,
     padding: 0 2rem 0 0.25rem !important;
 }
 
-/* Editing View (Live Preview) Headings */
-.HyperMD-header-1, .cm-header-1 {
+/* Only the line owns padding and borders, even when a heading has several tokens. */
+.markdown-source-view.mod-cm6 .HyperMD-header .cm-header {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    line-height: inherit !important;
+    font-weight: inherit !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-header-1 {
     font-size: 1.875rem !important;
     line-height: 1.25 !important;
     letter-spacing: -0.025em !important;
@@ -479,7 +489,7 @@ body.theme-dark,
     font-weight: 700 !important;
 }
 
-.HyperMD-header-2, .cm-header-2 {
+.markdown-source-view.mod-cm6 .HyperMD-header-2 {
     font-size: 1.375rem !important;
     line-height: 1.35 !important;
     letter-spacing: -0.015em !important;
@@ -492,7 +502,7 @@ body.theme-dark,
     border-bottom: 1px solid var(--background-modifier-border) !important;
 }
 
-.HyperMD-header-3, .cm-header-3 {
+.markdown-source-view.mod-cm6 .HyperMD-header-3 {
     font-size: 1.15rem !important;
     line-height: 1.4 !important;
     padding-top: 0.9rem !important;
@@ -503,7 +513,7 @@ body.theme-dark,
     font-weight: 600 !important;
 }
 
-.HyperMD-header-4, .cm-header-4 {
+.markdown-source-view.mod-cm6 .HyperMD-header-4 {
     font-size: 1rem !important;
     line-height: 1.4 !important;
     padding-top: 0.75rem !important;
@@ -514,8 +524,8 @@ body.theme-dark,
     font-weight: 600 !important;
 }
 
-.HyperMD-header-5, .cm-header-5,
-.HyperMD-header-6, .cm-header-6 {
+.markdown-source-view.mod-cm6 .HyperMD-header-5,
+.markdown-source-view.mod-cm6 .HyperMD-header-6 {
     font-size: 0.875rem !important;
     line-height: 1.35 !important;
     padding-top: 0.75rem !important;
@@ -606,6 +616,8 @@ body.theme-dark,
 }
 
 .task-list-item-checkbox:checked::after {
+    mask: none !important;
+    background: transparent !important;
     content: "" !important;
     position: absolute !important;
     box-sizing: border-box !important;
@@ -657,7 +669,7 @@ body.theme-dark kbd {
 }
 
 /* Hyperlinks & Internal Links */
-.markdown-rendered a,
+.markdown-rendered a:not(.tag),
 .internal-link,
 .external-link,
 .cm-hmd-internal-link,
@@ -667,7 +679,7 @@ body.theme-dark kbd {
     transition: color 0.12s ease-out;
 }
 
-.markdown-rendered a:hover,
+.markdown-rendered a:not(.tag):hover,
 .internal-link:hover,
 .external-link:hover,
 .cm-hmd-internal-link:hover,
@@ -959,6 +971,27 @@ body.theme-dark .callout {
     line-height: 1.65 !important;
 }
 
+/* Adjust title contrast independently of the border and gradient. */
+.theme-light .callout:is([data-callout="warning"], [data-callout="important"]) > .callout-title {
+    color: #87480b !important;
+}
+
+.theme-light .callout:is([data-callout="tip"], [data-callout="success"]) > .callout-title {
+    color: #456439 !important;
+}
+
+.theme-light .callout:is([data-callout="caution"], [data-callout="danger"], [data-callout="error"]) > .callout-title {
+    color: #963f21 !important;
+}
+
+.theme-dark .callout:is([data-callout="note"], [data-callout="info"]) > .callout-title {
+    color: #aebfc7 !important;
+}
+
+.theme-dark .callout:is([data-callout="tip"], [data-callout="success"]) > .callout-title {
+    color: #a1c693 !important;
+}
+
 /* Mintlify Specific Callout Type Mappings */
 .callout[data-callout="note"],
 .callout[data-callout="info"] {
@@ -1073,6 +1106,13 @@ body.theme-dark .callout {
     border: 1px solid var(--background-modifier-border) !important;
     border-radius: 12px !important;
     box-shadow: 0 16px 42px rgba(20, 20, 19, 0.17) !important;
+}
+
+/* Keep tooltip text and arrow in sync with the surface. */
+.tooltip {
+    --background-modifier-message: var(--background-primary);
+    --tooltip-color: var(--text-normal);
+    --tooltip-background: var(--background-primary);
 }
 
 /* Popover Hover Card & Glassmorphic Tooltips */

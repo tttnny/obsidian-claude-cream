@@ -12,7 +12,7 @@
 
 ### Features
 
-- **Full Light & Dark Mode Support**: Authentically styled dark mode matching Claude.ai's dark theme palette (`#262624`) alongside the signature scholarly light theme.
+- **Full Light & Dark Mode Support**: Authentically styled dark mode matching Claude.ai's dark theme palette (`#121214`) alongside the signature scholarly light theme.
 - **Embedded Typography**: Includes full Base64-encoded web fonts (`Anthropic Serif`, `Anthropic Sans`, and `Anthropic Mono`). No internet connection or system-wide font installations required.
 - **Reading and editing** share a centered 752px text column and a body line height of `1.5`.
 - **Accents & Highlights**: Integrates Claude's signature clay-orange (`#D97757`) for accent elements, hand-drawn checkbox styles, and clay-orange wavy underlines for `mark` highlights.
@@ -40,7 +40,7 @@ Requires Obsidian 1.13.0 or later.
 
 ### 核心特性
 
-- **完整支持浅色与深色模式**：深度还原 Claude.ai 官方深色调调色板（`#262624`），并在浅色/深色切换时保持统一且优雅的细节标准。
+- **完整支持浅色与深色模式**：深度还原 Claude.ai 官方深色调调色板（`#121214`），并在浅色/深色切换时保持统一且优雅的细节标准。
 - **完全内置专属字体**：内嵌 Base64 格式的 `Anthropic Serif`（正文衬线）、`Anthropic Sans`（界面无衬线）及 `Anthropic Mono`（代码等宽）字体，无需联网，离线即可 100% 渲染。
 - **编辑与阅读视图**均采用最大宽度为 `752px` 的居中布局，正文行高为 `1.5`。
 - **经典陶土橙设计**：融合 Claude 经典的陶土橙（Clay-Orange, `#D97757`）作为系统强调色，搭配手绘细边框复选框以及独特的陶土橙波浪下划线高亮。
