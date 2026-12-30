@@ -100,10 +100,10 @@
 
     /* Spacing & Layout Alignment Variables */
     --file-line-width: 752px;
-    --p-spacing: 0.75rem;
-    --heading-spacing: 1.5rem;
-    --list-spacing: 0.25rem;
-    --line-height-normal: 1.65;
+    --p-spacing: 0.55rem;
+    --heading-spacing: 1rem;
+    --list-spacing: 0.15rem;
+    --line-height-normal: 1.5;
 
     /* Native List Alignment Variables */
     --list-indent: 2rem;
@@ -153,10 +153,31 @@
     --button-hover-bg: #dcd9cc;
     --button-active-bg: #e8e6dc;
 
-    /* Code Block & Inline Code */
-    --code-background: rgba(61, 61, 58, 0.05);
-    --code-normal: #8a2424;
+    /* Code Block & Inline Code (aligned with claude-typora-theme) */
+    --pre-bg-color: rgba(255, 255, 255, 0.5);
+    --pre-border-color: rgba(31, 30, 29, 0.15);
+    --pre-inputfont-color: #73726c;
+    --inline-code-bg: rgba(61, 61, 58, 0.05);
+    --inline-code-color: #8a2424;
+    --inline-code-border: rgba(31, 30, 29, 0.15);
+
+    --code-background: var(--pre-bg-color);
+    --code-border-color: var(--pre-border-color);
+    --code-border-width: 0.5px;
+    --code-radius: 8px;
+    --code-size: 0.875rem;
+    --code-white-space: pre-wrap;
+    --code-normal: #14181f;
     --code-comment: #6e7687;
+    --code-keyword: #8100c2;
+    --code-string: #008000;
+    --code-value: #008080;
+    --code-tag: #b80a18;
+    --code-property: #b80a18;
+    --code-operator: #14181f;
+    --code-function: #0051c2;
+    --code-important: #b34a00;
+    --code-punctuation: #14181f;
 
     /* Tag pill styling */
     --tag-background: rgba(217, 119, 87, 0.08);
@@ -263,10 +284,31 @@ body.theme-dark,
     --button-hover-bg: #27272a;
     --button-active-bg: #1f1f23;
 
-    /* Code Block & Inline Code */
-    --code-background: rgba(255, 255, 255, 0.04);
-    --code-normal: #f4a9a9;
+    /* Code Block & Inline Code (aligned with claude-typora-theme) */
+    --pre-bg-color: rgba(48, 48, 46, 0.5);
+    --pre-border-color: rgba(220, 220, 209, 0.15);
+    --pre-inputfont-color: #9a9c92;
+    --inline-code-bg: rgba(194, 192, 182, 0.05);
+    --inline-code-color: #fe8181;
+    --inline-code-border: rgba(222, 220, 209, 0.15);
+
+    --code-background: var(--pre-bg-color);
+    --code-border-color: var(--pre-border-color);
+    --code-border-width: 0.5px;
+    --code-radius: 8px;
+    --code-size: 0.875rem;
+    --code-white-space: pre-wrap;
+    --code-normal: #eaecf0;
     --code-comment: #818898;
+    --code-keyword: #cc7bf4;
+    --code-string: #9be963;
+    --code-value: #5eeded;
+    --code-tag: #f47b85;
+    --code-property: #f47b85;
+    --code-operator: #eaecf0;
+    --code-function: #5ee4ff;
+    --code-important: #fbab60;
+    --code-punctuation: #eaecf0;
 
     /* Tag pill styling */
     --tag-background: rgba(217, 119, 87, 0.12);
@@ -293,8 +335,8 @@ body.theme-dark,
 .markdown-source-view.mod-cm6 .cm-sizer,
 .markdown-preview-view .markdown-preview-sizer {
     margin: 0 auto !important;
-    padding-top: 2.25rem !important;
-    padding-bottom: 4.375rem !important;
+    padding-top: 1.5rem !important;
+    padding-bottom: 3rem !important;
     padding-left: 1rem !important;
     padding-right: 1rem !important;
 }
@@ -330,15 +372,20 @@ body.theme-dark,
 /* Margins for Markdown blocks in Editor View (Live Preview) */
 .markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-header):not(.HyperMD-codeblock):not(.HyperMD-list-line):not(.HyperMD-quote) {
     padding-top: 0 !important;
-    padding-bottom: 0.2rem !important;
+    padding-bottom: 0 !important;
     padding-left: 0.5rem !important;
     padding-right: 2rem !important;
 }
 
+/* Compress blank lines in Editor View so empty lines act as clean paragraph gaps */
+.markdown-source-view.mod-cm6 .cm-line:not(.HyperMD-codeblock):has(> br:only-child) {
+    line-height: 0.9 !important;
+}
+
 /* Lists spacing in Editor View (Live Preview) */
 .markdown-source-view.mod-cm6 .HyperMD-list-line {
-    padding-top: 0.125rem !important;
-    padding-bottom: 0.125rem !important;
+    padding-top: 0.05rem !important;
+    padding-bottom: 0.05rem !important;
 }
 
 /* Lists styling */
@@ -348,7 +395,7 @@ body.theme-dark,
 }
 
 .markdown-rendered li {
-    margin-bottom: 0.25rem !important;
+    margin-bottom: 0.15rem !important;
     padding-left: 0.25rem !important;
 }
 
@@ -371,8 +418,8 @@ body.theme-dark,
     line-height: 1.25 !important;
     letter-spacing: -0.025em !important;
     font-weight: 700 !important;
-    margin-top: 1.75rem !important;
-    margin-bottom: 0.75rem !important;
+    margin-top: 1.15rem !important;
+    margin-bottom: 0.45rem !important;
     padding: 0 2rem 0 0.25rem !important;
 }
 
@@ -382,9 +429,9 @@ body.theme-dark,
     line-height: 1.35 !important;
     letter-spacing: -0.015em !important;
     font-weight: 600 !important;
-    margin-top: 1.85rem !important;
-    margin-bottom: 0.75rem !important;
-    padding: 0 2rem 0.4rem 0.25rem !important;
+    margin-top: 1.15rem !important;
+    margin-bottom: 0.45rem !important;
+    padding: 0 2rem 0.3rem 0.25rem !important;
     border-bottom: 1px solid var(--background-modifier-border) !important;
 }
 
@@ -393,8 +440,8 @@ body.theme-dark,
     font-size: 1.15rem !important;
     line-height: 1.4 !important;
     font-weight: 600 !important;
-    margin-top: 1.35rem !important;
-    margin-bottom: 0.35rem !important;
+    margin-top: 0.9rem !important;
+    margin-bottom: 0.25rem !important;
     padding: 0 2rem 0 0.25rem !important;
 }
 
@@ -403,8 +450,8 @@ body.theme-dark,
     font-size: 1rem !important;
     line-height: 1.4 !important;
     font-weight: 600 !important;
-    margin-top: 1.25rem !important;
-    margin-bottom: 0.25rem !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.2rem !important;
     padding: 0 2rem 0 0.25rem !important;
 }
 
@@ -414,8 +461,8 @@ body.theme-dark,
     font-size: 0.875rem !important;
     line-height: 1.35 !important;
     font-weight: 600 !important;
-    margin-top: 1.25rem !important;
-    margin-bottom: 0.25rem !important;
+    margin-top: 0.75rem !important;
+    margin-bottom: 0.2rem !important;
     padding: 0 2rem 0 0.25rem !important;
 }
 
@@ -424,8 +471,8 @@ body.theme-dark,
     font-size: 1.875rem !important;
     line-height: 1.25 !important;
     letter-spacing: -0.025em !important;
-    padding-top: 1.75rem !important;
-    padding-bottom: 0.75rem !important;
+    padding-top: 1.15rem !important;
+    padding-bottom: 0.45rem !important;
     padding-left: 0.25rem !important;
     padding-right: 2rem !important;
     font-family: var(--font-interface) !important;
@@ -436,8 +483,8 @@ body.theme-dark,
     font-size: 1.375rem !important;
     line-height: 1.35 !important;
     letter-spacing: -0.015em !important;
-    padding-top: 1.85rem !important;
-    padding-bottom: 0.4rem !important;
+    padding-top: 1.15rem !important;
+    padding-bottom: 0.3rem !important;
     padding-left: 0.25rem !important;
     padding-right: 2rem !important;
     font-family: var(--font-interface) !important;
@@ -448,8 +495,8 @@ body.theme-dark,
 .HyperMD-header-3, .cm-header-3 {
     font-size: 1.15rem !important;
     line-height: 1.4 !important;
-    padding-top: 1.35rem !important;
-    padding-bottom: 0.35rem !important;
+    padding-top: 0.9rem !important;
+    padding-bottom: 0.25rem !important;
     padding-left: 0.25rem !important;
     padding-right: 2rem !important;
     font-family: var(--font-interface) !important;
@@ -459,8 +506,8 @@ body.theme-dark,
 .HyperMD-header-4, .cm-header-4 {
     font-size: 1rem !important;
     line-height: 1.4 !important;
-    padding-top: 1.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.2rem !important;
     padding-left: 0.25rem !important;
     padding-right: 2rem !important;
     font-family: var(--font-interface) !important;
@@ -471,8 +518,8 @@ body.theme-dark,
 .HyperMD-header-6, .cm-header-6 {
     font-size: 0.875rem !important;
     line-height: 1.35 !important;
-    padding-top: 1.25rem !important;
-    padding-bottom: 0.25rem !important;
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.2rem !important;
     padding-left: 0.25rem !important;
     padding-right: 2rem !important;
     font-family: var(--font-interface) !important;
@@ -575,11 +622,11 @@ body.theme-dark,
 .markdown-rendered code:not(pre code),
 .cm-inline-code {
     font-family: var(--font-monospace) !important;
-    background-color: var(--code-background) !important;
-    color: var(--code-normal) !important;
-    border: 0.5px solid var(--background-modifier-border) !important;
-    border-radius: 4px !important;
-    padding: 1px 4px !important;
+    background-color: var(--inline-code-bg) !important;
+    color: var(--inline-code-color) !important;
+    border: 0.5px solid var(--inline-code-border) !important;
+    border-radius: 0.4rem !important;
+    padding: 1px 0.25rem !important;
     font-size: 0.9em !important;
 }
 
@@ -629,29 +676,72 @@ body.theme-dark kbd {
     text-decoration: underline !important;
 }
 
-/* Code Blocks (代码块) */
-.markdown-rendered pre,
-.cm-embed-block:has(.HyperMD-codeblock) {
-    background-color: var(--code-background) !important;
-    border: 0.5px solid var(--background-modifier-border) !important;
+/* Code Blocks (代码块 - Reading View) */
+.markdown-rendered pre {
+    position: relative;
+    background-color: var(--pre-bg-color) !important;
+    border: 0.5px solid var(--pre-border-color) !important;
     border-radius: 8px !important;
-    padding: 1rem !important;
+    padding: 1rem 0.875rem !important;
+    margin: 1rem 0 !important;
+    overflow-x: auto;
+}
+
+.markdown-rendered pre code {
+    font-family: var(--font-monospace) !important;
+    color: var(--code-normal);
+    background-color: transparent !important;
+    border: none !important;
+    padding: 0 !important;
+    font-size: 0.875rem !important;
+    line-height: 1.625 !important;
+}
+
+.markdown-rendered pre code * {
+    font-family: var(--font-monospace) !important;
+    background-color: transparent !important;
+}
+
+/* Code Blocks (代码块 - Live Preview & Source Mode CM6) */
+.markdown-source-view.mod-cm6 .HyperMD-codeblock {
+    background-color: var(--pre-bg-color) !important;
+    border-left: 0.5px solid var(--pre-border-color) !important;
+    border-right: 0.5px solid var(--pre-border-color) !important;
+    padding-left: 0.875rem !important;
+    padding-right: 0.875rem !important;
+    font-family: var(--font-monospace) !important;
+    font-size: 0.875rem !important;
+    line-height: 1.625 !important;
+    color: var(--code-normal);
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock.HyperMD-codeblock-begin {
+    border-top: 0.5px solid var(--pre-border-color) !important;
+    border-top-left-radius: 8px !important;
+    border-top-right-radius: 8px !important;
+    padding-top: 0.625rem !important;
+    margin-top: 0.5rem !important;
+}
+
+.markdown-source-view.mod-cm6 .HyperMD-codeblock.HyperMD-codeblock-end {
+    border-bottom: 0.5px solid var(--pre-border-color) !important;
+    border-bottom-left-radius: 8px !important;
+    border-bottom-right-radius: 8px !important;
+    padding-bottom: 0.625rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.cm-embed-block:has(.HyperMD-codeblock) {
+    background-color: var(--pre-bg-color) !important;
+    border: 0.5px solid var(--pre-border-color) !important;
+    border-radius: 8px !important;
+    padding: 0.875rem !important;
     margin: 1rem 0 !important;
     overflow: auto;
 }
 
-.markdown-rendered pre code,
-.markdown-rendered pre code *,
-.HyperMD-codeblock,
-.HyperMD-codeblock *,
-.cm-line.HyperMD-codeblock,
-.cm-line.HyperMD-codeblock * {
-    font-family: var(--font-monospace) !important;
-    color: var(--text-normal) !important;
-    background-color: transparent !important;
-    font-size: 0.875rem !important;
-    line-height: 1.625 !important;
-    word-break: break-all !important;
+.cm-formatting-code-block {
+    color: var(--pre-inputfont-color) !important;
 }
 
 /* Cursor style inside CodeMirror (Claude Clay-Orange) */
@@ -660,175 +750,87 @@ body.theme-dark kbd {
     border-left-color: #D97757 !important;
 }
 
-/* Code block language tag / badge (Mintlify / Claude Docs Badge Pill) */
+/* Code block language tag / badge & copy button */
 .code-block-flair {
-    font-size: 0.72rem !important;
+    font-size: 0.75rem !important;
     font-family: var(--font-interface) !important;
-    color: var(--text-muted) !important;
-    font-weight: 600 !important;
-    text-transform: uppercase !important;
-    letter-spacing: 0.05em !important;
-    background-color: var(--background-secondary) !important;
-    border: 0.5px solid var(--background-modifier-border) !important;
-    border-radius: 4px !important;
+    color: var(--pre-inputfont-color) !important;
+    font-weight: 430 !important;
+    letter-spacing: 0.02em !important;
+    background-color: transparent !important;
+    border: none !important;
     padding: 2px 6px !important;
 }
 
-/* ----- 语法高亮 (Syntax Highlighting - Light Mode) ----- */
+.markdown-rendered button.copy-code-button {
+    color: var(--pre-inputfont-color) !important;
+    background-color: transparent !important;
+    border-radius: 4px !important;
+    font-family: var(--font-interface) !important;
+    font-size: 0.75rem !important;
+    transition: color 0.12s ease-out, background-color 0.12s ease-out;
+}
+
+.markdown-rendered button.copy-code-button:hover {
+    color: var(--text-normal) !important;
+    background-color: var(--background-modifier-hover) !important;
+}
+
+/* ----- 语法高亮 (Syntax Highlighting - Light & Dark via CSS Variables) ----- */
 
 /* 注释、Meta */
-.cm-comment,
-.cm-meta,
-.token.comment,
-.token.meta,
-.token.prolog,
-.token.doctype,
-.token.cdata {
-    color: #6e7687 !important;
+.cm-line.HyperMD-codeblock :is(.cm-comment, .cm-meta),
+.markdown-rendered pre code :is(.token.comment, .token.meta, .token.prolog, .token.doctype, .token.cdata) {
+    color: var(--code-comment) !important;
+    font-style: italic;
 }
 
 /* 关键字、内置函数 */
-.cm-keyword,
-.cm-builtin,
-.token.keyword,
-.token.builtin,
-.token.atrule {
-    color: #8100c2 !important;
+.cm-line.HyperMD-codeblock :is(.cm-keyword, .cm-builtin),
+.markdown-rendered pre code :is(.token.keyword, .token.builtin, .token.atrule) {
+    color: var(--code-keyword) !important;
 }
 
 /* 字符串、字符 */
-.cm-string,
-.cm-string-2,
-.token.string,
-.token.char,
-.token.attr-value {
-    color: #008000 !important;
+.cm-line.HyperMD-codeblock :is(.cm-string, .cm-string-2),
+.markdown-rendered pre code :is(.token.string, .token.char, .token.attr-value, .token.inserted) {
+    color: var(--code-string) !important;
 }
 
-/* 数值、布尔值 */
-.cm-number,
-.token.number,
-.token.boolean {
-    color: #008080 !important;
+/* 数值、布尔值、常量 */
+.cm-line.HyperMD-codeblock :is(.cm-number, .cm-atom),
+.markdown-rendered pre code :is(.token.number, .token.boolean, .token.constant) {
+    color: var(--code-value) !important;
 }
 
 /* 标签、属性名、属性、限定符、链接 */
-.cm-tag,
-.cm-attribute,
-.cm-property,
-.cm-qualifier,
-.cm-link,
-.token.tag,
-.token.attr-name,
-.token.property,
-.token.selector {
-    color: #b80a18 !important;
+.cm-line.HyperMD-codeblock :is(.cm-tag, .cm-attribute, .cm-property, .cm-qualifier, .cm-link),
+.markdown-rendered pre code :is(.token.tag, .token.attr-name, .token.property, .token.selector, .token.deleted) {
+    color: var(--code-tag) !important;
 }
 
-/* 运算符、Atom、变量 */
-.cm-operator,
-.cm-atom,
-.cm-variable,
-.token.operator,
-.token.variable,
-.token.entity {
-    color: #14181f !important;
+/* 运算符、变量 */
+.cm-line.HyperMD-codeblock :is(.cm-operator, .cm-variable),
+.markdown-rendered pre code :is(.token.operator, .token.variable, .token.entity) {
+    color: var(--code-operator) !important;
 }
 
-/* 函数定义、类名 */
-.cm-def,
-.token.function,
-.token.class-name {
-    color: #0051c2 !important;
+/* 函数定义、类名、类型 */
+.cm-line.HyperMD-codeblock :is(.cm-def, .cm-type),
+.markdown-rendered pre code :is(.token.function, .token.class-name, .token.namespace) {
+    color: var(--code-function) !important;
 }
 
 /* 变量2/3、参数、正则、重要 */
-.cm-variable-2,
-.cm-variable-3,
-.token.parameter,
-.token.regex,
-.token.important {
-    color: #b34a00 !important;
+.cm-line.HyperMD-codeblock :is(.cm-variable-2, .cm-variable-3),
+.markdown-rendered pre code :is(.token.parameter, .token.regex, .token.important, .token.symbol) {
+    color: var(--code-important) !important;
 }
 
 /* 括号、标点符号 */
-.cm-bracket,
-.token.punctuation {
-    color: #14181f !important;
-}
-
-/* ----- 语法高亮 (Syntax Highlighting - Dark Mode) ----- */
-
-body.theme-dark .cm-comment,
-body.theme-dark .cm-meta,
-body.theme-dark .token.comment,
-body.theme-dark .token.meta,
-body.theme-dark .token.prolog,
-body.theme-dark .token.doctype,
-body.theme-dark .token.cdata {
-    color: #818898 !important;
-}
-
-body.theme-dark .cm-keyword,
-body.theme-dark .cm-builtin,
-body.theme-dark .token.keyword,
-body.theme-dark .token.builtin,
-body.theme-dark .token.atrule {
-    color: #cc7bf4 !important;
-}
-
-body.theme-dark .cm-string,
-body.theme-dark .cm-string-2,
-body.theme-dark .token.string,
-body.theme-dark .token.char,
-body.theme-dark .token.attr-value {
-    color: #9be963 !important;
-}
-
-body.theme-dark .cm-number,
-body.theme-dark .token.number,
-body.theme-dark .token.boolean {
-    color: #5eeded !important;
-}
-
-body.theme-dark .cm-tag,
-body.theme-dark .cm-attribute,
-body.theme-dark .cm-property,
-body.theme-dark .cm-qualifier,
-body.theme-dark .cm-link,
-body.theme-dark .token.tag,
-body.theme-dark .token.attr-name,
-body.theme-dark .token.property,
-body.theme-dark .token.selector {
-    color: #f47b85 !important;
-}
-
-body.theme-dark .cm-operator,
-body.theme-dark .cm-atom,
-body.theme-dark .cm-variable,
-body.theme-dark .token.operator,
-body.theme-dark .token.variable,
-body.theme-dark .token.entity {
-    color: #eaecf0 !important;
-}
-
-body.theme-dark .cm-def,
-body.theme-dark .token.function,
-body.theme-dark .token.class-name {
-    color: #5ee4ff !important;
-}
-
-body.theme-dark .cm-variable-2,
-body.theme-dark .cm-variable-3,
-body.theme-dark .token.parameter,
-body.theme-dark .token.regex,
-body.theme-dark .token.important {
-    color: #fbab60 !important;
-}
-
-body.theme-dark .cm-bracket,
-body.theme-dark .token.punctuation {
-    color: #eaecf0 !important;
+.cm-line.HyperMD-codeblock :is(.cm-bracket),
+.markdown-rendered pre code :is(.token.punctuation) {
+    color: var(--code-punctuation) !important;
 }
 
 /* CodeMirror Editor font alignment */

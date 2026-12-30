@@ -14,11 +14,13 @@
 
 - **Full Light & Dark Mode Support**: Authentically styled dark mode matching Claude.ai's dark theme palette (`#262624`) alongside the signature scholarly light theme.
 - **Embedded Typography**: Includes full Base64-encoded web fonts (`Anthropic Serif`, `Anthropic Sans`, and `Anthropic Mono`). No internet connection or system-wide font installations required.
-- **Perfect View Alignment**: The Editing View (Live Preview) and Reading View are 100% visually aligned, sharing exact layout widths, line heights (`1.65`), spacing, margins, and typography sizes.
+- **Reading and editing** share a centered 752px text column and a body line height of `1.5`.
 - **Accents & Highlights**: Integrates Claude's signature clay-orange (`#D97757`) for accent elements, hand-drawn checkbox styles, and clay-orange wavy underlines for `mark` highlights.
 - **Refined Interface**: Elegant, minimal borders for cards, sidebars, tables, and callouts, resulting in a distraction-free writing environment.
 
 ### Installation
+
+Requires Obsidian 1.13.0 or later.
 
 #### Method 1: Community Themes (Recommended)
 1. In Obsidian, go to **Settings** > **Appearance** > **Themes** > **Manage**.
@@ -40,11 +42,13 @@
 
 - **完整支持浅色与深色模式**：深度还原 Claude.ai 官方深色调调色板（`#262624`），并在浅色/深色切换时保持统一且优雅的细节标准。
 - **完全内置专属字体**：内嵌 Base64 格式的 `Anthropic Serif`（正文衬线）、`Anthropic Sans`（界面无衬线）及 `Anthropic Mono`（代码等宽）字体，无需联网，离线即可 100% 渲染。
-- **编辑与阅读模式完美对齐**：实时预览（Live Preview）与阅读视图（Reading View）达到 100% 视觉对齐。统一最大宽度为 `752px` 且自动居中，拥有完全相同的行高（`1.65`）、段落间距和列表对齐细节。
+- **编辑与阅读视图**均采用最大宽度为 `752px` 的居中布局，正文行高为 `1.5`。
 - **经典陶土橙设计**：融合 Claude 经典的陶土橙（Clay-Orange, `#D97757`）作为系统强调色，搭配手绘细边框复选框以及独特的陶土橙波浪下划线高亮。
 - **极致卡片与排版**：对表格、引用块（Callouts）、代码块以及侧边栏边框进行了极简设计，提供最干净的卡片质感。
 
 ### 安装方法
+
+需要 Obsidian 1.13.0 或更高版本。
 
 #### 方法一：从社区主题商店安装（推荐）
 1. 打开 Obsidian 的 **设置** > **外观** > **主题** > **管理**。
