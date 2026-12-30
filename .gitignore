@@ -6,3 +6,5 @@ Desktop.ini
 # Obsidian configs (if any local workspace files sneak in)
 .obsidian/
 .trash/
+
+/tmp/
