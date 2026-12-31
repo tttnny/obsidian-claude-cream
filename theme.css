@@ -193,7 +193,8 @@
 
     /* Blockquote overrides */
     --blockquote-border-color: rgba(31, 30, 29, 0.12);
-    --blockquote-border-width: 4px;
+    --blockquote-border-thickness: 3.5px;
+    --blockquote-border-width: 3.5px;
     --blockquote-text-color: #3d3d3a;
 }
 
@@ -364,8 +365,7 @@ body.theme-dark,
 .markdown-rendered ol,
 .markdown-rendered blockquote,
 .markdown-rendered pre,
-.markdown-rendered table,
-.markdown-rendered .callout {
+.markdown-rendered table {
     margin-top: 0 !important;
     margin-bottom: var(--p-spacing) !important;
     padding-left: 0.5rem !important;
@@ -919,99 +919,252 @@ body.theme-dark kbd {
 
 /* -------------------------------------------------------------------------
    6. Blockquotes & Callouts (Editor & Reading View)
+   Reference: claude-typora-theme (blockquote & .md-alert)
    ------------------------------------------------------------------------- */
 
 .markdown-rendered blockquote {
     background-color: transparent !important;
-    border-left: 4px solid var(--blockquote-border-color) !important;
-    margin: 0.5rem 0 1rem 0.5rem !important;
-    padding: 0.2rem 1.5rem 0.2rem 1rem !important;
+    border-left: 3.5px solid var(--blockquote-border-color) !important;
+    margin: 0.35rem 2rem 0.65rem 0.5rem !important;
+    padding: 0.15rem 1.25rem 0.15rem 1rem !important;
     color: var(--blockquote-text-color) !important;
+}
+
+.markdown-rendered blockquote > p {
+    padding: 0 !important;
+    margin: 0.25rem 0 0 0 !important;
+    text-indent: 0 !important;
+}
+
+.markdown-rendered blockquote > p:first-child {
+    margin-top: 0 !important;
+}
+
+.markdown-rendered blockquote ul,
+.markdown-rendered blockquote ol {
+    padding: 0 0 0 1.25rem !important;
+    margin: 0.25rem 0 0 0 !important;
 }
 
 /* Blockquotes in Editor View (Live Preview) */
-.markdown-source-view.mod-cm6 .HyperMD-quote {
+/* Preserve Obsidian CM6's native padding-inline-start and text-indent for > / indented quotes */
+.markdown-source-view.mod-cm6 .cm-line.HyperMD-quote {
     background-color: transparent !important;
-    border-left: 4px solid var(--blockquote-border-color) !important;
-    padding-top: 0.2rem !important;
-    padding-bottom: 0.2rem !important;
-    padding-left: 1rem !important;
+    border-left-color: var(--blockquote-border-color) !important;
+    padding-top: 0.15rem !important;
+    padding-bottom: 0.15rem !important;
     color: var(--blockquote-text-color) !important;
 }
 
-/* Obsidian Callouts Styling mapped to Claude Alert styling */
+/* Obsidian Callouts Styling mapped to claude-typora-theme .md-alert */
 .callout {
-    border-radius: 10px !important;
-    border: 1px solid var(--background-modifier-border) !important;
-    border-left: 3px solid var(--callout-color, #d97757) !important;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.42), rgba(255, 255, 255, 0.18)),
-                linear-gradient(90deg, color-mix(in srgb, var(--callout-color, #d97757) 8%, transparent), transparent 32%) !important;
-    box-shadow: 0 4px 16px -8px rgba(31, 30, 29, 0.06) !important;
-    margin-bottom: 1rem !important;
-    padding: 0.85rem 1.1rem !important;
+    --alert-accent: var(--callout-color, #d97757);
+    --alert-bg: rgb(255 255 255 / 42%);
+    --alert-bg-soft: rgb(255 255 255 / 18%);
+    --alert-wash: rgb(217 119 87 / 10%);
+    --alert-border: rgb(31 30 29 / 12%);
+    --alert-shadow: rgb(31 30 29 / 12%);
+
+    position: relative;
+    border-radius: 8px !important;
+    border: 1px solid var(--alert-border) !important;
+    border-left: 3px solid var(--alert-accent) !important;
+    background:
+        linear-gradient(180deg, var(--alert-bg), var(--alert-bg-soft)),
+        linear-gradient(90deg, var(--alert-wash), transparent 32%) !important;
+    box-shadow: 0 12px 28px -26px var(--alert-shadow) !important;
+    margin: 0.35rem 2rem 0.65rem 0.5rem !important;
+    padding: 0.72rem 0.9rem 0.78rem 1rem !important;
 }
 
 body.theme-dark .callout {
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.01)),
-                linear-gradient(90deg, color-mix(in srgb, var(--callout-color, #d97757) 14%, transparent), transparent 36%) !important;
-    box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.35) !important;
+    --alert-accent: var(--callout-color, #d97757);
+    --alert-bg: rgb(255 255 255 / 5%);
+    --alert-bg-soft: rgb(255 255 255 / 2%);
+    --alert-wash: rgb(217 119 87 / 12%);
+    --alert-border: rgb(222 220 209 / 12%);
+    --alert-shadow: rgb(0 0 0 / 34%);
+
+    background:
+        linear-gradient(180deg, var(--alert-bg), var(--alert-bg-soft)),
+        linear-gradient(90deg, var(--alert-wash), transparent 34%) !important;
+    box-shadow: 0 14px 30px -28px var(--alert-shadow) !important;
 }
 
 .callout-title {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.42rem !important;
     font-family: var(--font-interface) !important;
     font-weight: 700 !important;
-    font-size: 0.85em !important;
-    letter-spacing: 0.01em !important;
-    color: var(--callout-color, #d97757) !important;
-    margin-bottom: 0.35rem !important;
+    font-size: 0.82rem !important;
+    line-height: 1.2 !important;
+    letter-spacing: 0 !important;
+    color: var(--alert-accent) !important;
+    margin: 0 0 0.35rem 0 !important;
+}
+
+.callout-icon,
+.callout-icon svg,
+.callout-fold,
+.callout-fold svg {
+    color: var(--alert-accent) !important;
 }
 
 .callout-content {
     font-size: 0.95em !important;
-    line-height: 1.65 !important;
+    line-height: var(--line-height-normal) !important;
+    color: var(--text-normal) !important;
 }
 
-/* Adjust title contrast independently of the border and gradient. */
-.theme-light .callout:is([data-callout="warning"], [data-callout="important"]) > .callout-title {
-    color: #87480b !important;
+.callout-content p {
+    padding: 0 !important;
+    margin: 0.35rem 0 0 0 !important;
+    line-height: var(--line-height-normal) !important;
 }
 
-.theme-light .callout:is([data-callout="tip"], [data-callout="success"]) > .callout-title {
-    color: #456439 !important;
+.callout-content p:first-child {
+    margin-top: 0 !important;
 }
 
-.theme-light .callout:is([data-callout="caution"], [data-callout="danger"], [data-callout="error"]) > .callout-title {
-    color: #963f21 !important;
+.callout-content ul,
+.callout-content ol {
+    padding: 0 0 0 1.25rem !important;
+    margin: 0.35rem 0 0 0 !important;
 }
 
-.theme-dark .callout:is([data-callout="note"], [data-callout="info"]) > .callout-title {
-    color: #aebfc7 !important;
+.callout-content code:not(pre code) {
+    background-color: rgb(255 255 255 / 48%) !important;
+    border-color: var(--alert-border) !important;
+    color: inherit !important;
 }
 
-.theme-dark .callout:is([data-callout="tip"], [data-callout="success"]) > .callout-title {
-    color: #a1c693 !important;
+body.theme-dark .callout-content code:not(pre code) {
+    background-color: rgb(255 255 255 / 7%) !important;
+    border-color: var(--alert-border) !important;
+    color: inherit !important;
 }
 
-/* Mintlify Specific Callout Type Mappings */
+/* Light Mode Callout Type Palettes (claude-typora-theme) */
 .callout[data-callout="note"],
 .callout[data-callout="info"] {
-    --callout-color: rgb(92, 107, 115);
+    --callout-color: #5d7d9a;
+    --alert-accent: #5d7d9a;
+    --alert-bg: rgb(93 125 154 / 10%);
+    --alert-bg-soft: rgb(93 125 154 / 4%);
+    --alert-wash: rgb(93 125 154 / 12%);
+    --alert-border: rgb(93 125 154 / 22%);
 }
 
 .callout[data-callout="tip"],
-.callout[data-callout="success"] {
-    --callout-color: rgb(104, 138, 93);
+.callout[data-callout="hint"],
+.callout[data-callout="success"],
+.callout[data-callout="check"],
+.callout[data-callout="done"] {
+    --callout-color: #688a5d;
+    --alert-accent: #688a5d;
+    --alert-bg: rgb(104 138 93 / 11%);
+    --alert-bg-soft: rgb(104 138 93 / 4%);
+    --alert-wash: rgb(104 138 93 / 13%);
+    --alert-border: rgb(104 138 93 / 24%);
+}
+
+.callout[data-callout="important"],
+.callout[data-callout="abstract"],
+.callout[data-callout="summary"],
+.callout[data-callout="tldr"] {
+    --callout-color: #8b6f9d;
+    --alert-accent: #8b6f9d;
+    --alert-bg: rgb(139 111 157 / 11%);
+    --alert-bg-soft: rgb(139 111 157 / 4%);
+    --alert-wash: rgb(139 111 157 / 13%);
+    --alert-border: rgb(139 111 157 / 24%);
 }
 
 .callout[data-callout="warning"],
-.callout[data-callout="important"] {
-    --callout-color: rgb(251, 171, 96);
+.callout[data-callout="attention"] {
+    --callout-color: #ad7837;
+    --alert-accent: #ad7837;
+    --alert-bg: rgb(173 120 55 / 12%);
+    --alert-bg-soft: rgb(173 120 55 / 4%);
+    --alert-wash: rgb(173 120 55 / 14%);
+    --alert-border: rgb(173 120 55 / 25%);
 }
 
 .callout[data-callout="caution"],
 .callout[data-callout="danger"],
-.callout[data-callout="error"] {
-    --callout-color: rgb(217, 119, 87);
+.callout[data-callout="error"],
+.callout[data-callout="fail"],
+.callout[data-callout="failure"],
+.callout[data-callout="missing"],
+.callout[data-callout="bug"] {
+    --callout-color: #b45f51;
+    --alert-accent: #b45f51;
+    --alert-bg: rgb(180 95 81 / 11%);
+    --alert-bg-soft: rgb(180 95 81 / 4%);
+    --alert-wash: rgb(180 95 81 / 13%);
+    --alert-border: rgb(180 95 81 / 24%);
+}
+
+/* Dark Mode Callout Type Palettes (claude-dark.css) */
+body.theme-dark .callout[data-callout="note"],
+body.theme-dark .callout[data-callout="info"] {
+    --callout-color: #88a9c7;
+    --alert-accent: #88a9c7;
+    --alert-bg: rgb(136 169 199 / 10%);
+    --alert-bg-soft: rgb(136 169 199 / 3%);
+    --alert-wash: rgb(136 169 199 / 13%);
+    --alert-border: rgb(136 169 199 / 22%);
+}
+
+body.theme-dark .callout[data-callout="tip"],
+body.theme-dark .callout[data-callout="hint"],
+body.theme-dark .callout[data-callout="success"],
+body.theme-dark .callout[data-callout="check"],
+body.theme-dark .callout[data-callout="done"] {
+    --callout-color: #91b685;
+    --alert-accent: #91b685;
+    --alert-bg: rgb(145 182 133 / 10%);
+    --alert-bg-soft: rgb(145 182 133 / 3%);
+    --alert-wash: rgb(145 182 133 / 13%);
+    --alert-border: rgb(145 182 133 / 22%);
+}
+
+body.theme-dark .callout[data-callout="important"],
+body.theme-dark .callout[data-callout="abstract"],
+body.theme-dark .callout[data-callout="summary"],
+body.theme-dark .callout[data-callout="tldr"] {
+    --callout-color: #b69acd;
+    --alert-accent: #b69acd;
+    --alert-bg: rgb(182 154 205 / 10%);
+    --alert-bg-soft: rgb(182 154 205 / 3%);
+    --alert-wash: rgb(182 154 205 / 13%);
+    --alert-border: rgb(182 154 205 / 22%);
+}
+
+body.theme-dark .callout[data-callout="warning"],
+body.theme-dark .callout[data-callout="attention"] {
+    --callout-color: #d6a15e;
+    --alert-accent: #d6a15e;
+    --alert-bg: rgb(214 161 94 / 11%);
+    --alert-bg-soft: rgb(214 161 94 / 3%);
+    --alert-wash: rgb(214 161 94 / 14%);
+    --alert-border: rgb(214 161 94 / 24%);
+}
+
+body.theme-dark .callout[data-callout="caution"],
+body.theme-dark .callout[data-callout="danger"],
+body.theme-dark .callout[data-callout="error"],
+body.theme-dark .callout[data-callout="fail"],
+body.theme-dark .callout[data-callout="failure"],
+body.theme-dark .callout[data-callout="missing"],
+body.theme-dark .callout[data-callout="bug"] {
+    --callout-color: #d88678;
+    --alert-accent: #d88678;
+    --alert-bg: rgb(216 134 120 / 10%);
+    --alert-bg-soft: rgb(216 134 120 / 3%);
+    --alert-wash: rgb(216 134 120 / 13%);
+    --alert-border: rgb(216 134 120 / 23%);
 }
 
 /* -------------------------------------------------------------------------
